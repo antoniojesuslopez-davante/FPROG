@@ -1,0 +1,407 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bucles en Java · 2.º SMR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182f42;background:#f1f5f6;font:18px/1.55 system-ui,sans-serif}main,header>div{max-width:970px;margin:auto;padding:24px}header{background:#12354a;color:white}header small{color:#8ce5cd}h1{font-size:clamp(32px,5vw,52px);margin:8px 0}h2{font-size:1.55em;line-height:1.2;margin:8px 0 16px}h3{margin:15px 0 4px;line-height:1.3;break-after:avoid}small{font-weight:750;color:#09675e;letter-spacing:.06em;text-transform:uppercase;font-size:.76em}a{color:#125879;text-decoration-thickness:1px;text-underline-offset:4px}nav,article{background:white;border:1px solid #d6e0e5;padding:clamp(16px,4vw,36px);border-radius:16px;margin-bottom:26px;scroll-margin:12px}nav div{columns:2;column-gap:36px}nav a{display:block;padding:4px 0;break-inside:avoid}nav h3:first-child{margin-top:0}aside{background:#e8f6f1;border-left:5px solid #137963;padding:16px 20px}p{margin:8px 0 16px}.task{font-size:1.13em}aside p{margin:4px 0 8px}summary{cursor:pointer;font-weight:700;color:#116052;padding:8px 0}.check{margin:20px 0}.check b{color:#925016;margin-right:8px}.answer>summary{color:white;background:#163e58;border-radius:8px;padding:13px 18px}em{display:none;font-style:normal}.answer[open] summary span{display:none}.answer[open] em{display:inline}section{padding:10px 0}pre{background:#102637;color:#f2fbff;padding:18px;border-radius:10px;overflow:auto;line-height:1.55;font-size:.92em;tab-size:4}footer{display:flex;justify-content:space-between;margin-top:22px;font-size:.94em}summary:focus-visible,a:focus-visible{outline:3px solid #dc8f17}article:target{border-color:#328678}@media(max-width:680px){nav div{columns:1}main{padding:10px}body{font-size:16px}}@media print{header,body{background:white;color:black}nav,footer,.answer:not([open]){display:none}article{break-before:page;border:0}pre{white-space:pre-wrap;color:black;background:white}}
+</style>
+<header id="inicio"><div><small>2.º SMR · Fundamentos de Programación</small><h1>Bucles en Java</h1><p>20 ejercicios de <strong>while</strong> y <strong>do-while</strong> para trabajar en VS Code.</p></div></header>
+<main><nav><h2>¿Por dónde empezamos?</h2><p>Empieza por los ejercicios 1 y 2. Antes de escribir código, di en voz alta qué se repite, qué cambia y cuándo debe parar. Predice la salida y compruébala en la consola.</p><p>Crea una clase con <code>main</code> por ejercicio, desde <code>Ejercicio01.java</code> hasta <code>Ejercicio20.java</code>. Supón que las entradas numéricas son enteras. Cuando puedas elegir el bucle, explica en un comentario por qué compruebas la condición antes o después de la primera vuelta.</p><p>Si te bloqueas, abre la segunda pista. Intenta programar de nuevo antes de consultar la solución.</p><div><h3>Primeros pasos</h3><a href="#e1">1. Turno de equipos</a><a href="#e2">2. Prioridad de incidencia</a><h3>Entrenamiento básico</h3><a href="#e3">3. Cola de impresión</a><a href="#e4">4. Puertos pares</a><a href="#e5">5. Tabla de multiplicar</a><a href="#e6">6. Copias acumuladas</a><a href="#e7">7. Repite la operación</a><h3>Contadores, acumuladores y validación</h3><a href="#e8">8. Lecturas hasta cero</a><a href="#e9">9. Umbral de temperatura</a><a href="#e10">10. Mayor latencia</a><a href="#e11">11. Media de notas</a><a href="#e12">12. Batería</a><a href="#e13">13. Confirmación doble</a><a href="#e14">14. Tres intentos</a><h3>Retos de ampliación</h3><a href="#e15">15. Capacidad de un USB</a><a href="#e16">16. Menú de incidencias</a><a href="#e17">17. Racha de fallos</a><a href="#e18">18. Dígitos de un identificador</a><a href="#e19">19. Objetivo de ahorro</a><a href="#e20">20. Puesto de soporte</a></div></nav><article id="e1"><small>Primeros pasos · 1 de 20</small><h2>1. Turno de equipos</h2><p class="task">Usa while para mostrar una línea por equipo, del 1 al 5, con el formato «Equipo 1».</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Qué número debe aparecer primero? ¿Y el último?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Imprime el número antes de aumentarlo. Comprueba si el 5 entra en tu condición.</p></details></aside><p class="check"><b>Prueba de control</b> Deben aparecer cinco líneas. La última será «Equipo 5».</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El contador avanza una unidad en cada vuelta. Cuando llega a 6, la condición ya es falsa.</p><b>Ejercicio01.java</b><pre><code>public class Ejercicio01 {
+    public static void main(String[] args) {
+        int equipo = 1;
+        while (equipo &lt;= 5) {
+            System.out.println("Equipo " + equipo);
+            equipo++;
+        }
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos cambiando el límite de equipos.</p></section></details><footer><a href="#inicio">Índice</a><a href="#e2">Siguiente →</a></footer></article><article id="e2"><small>Primeros pasos · 2 de 20</small><h2>2. Prioridad de incidencia</h2><p class="task">Usa do-while para pedir una prioridad entera del 1 al 3 hasta que sea válida. Muestra la prioridad aceptada.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Puedes saber si la prioridad es válida antes de preguntarla?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Piensa en dos errores distintos. Un número puede quedarse por debajo de 1 o pasar de 3.</p></details></aside><p class="check"><b>Prueba de control</b> Con 0, 4 y 2, pregunta tres veces y acepta 2.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El do-while pregunta una vez y repite si se cumple cualquiera de las dos causas de rechazo.</p><b>Ejercicio02.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio02 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int prioridad;
+        do {
+            System.out.print("Prioridad (1 a 3): ");
+            prioridad = teclado.nextInt();
+        } while (prioridad &lt; 1 || prioridad &gt; 3);
+        System.out.println("Prioridad aceptada: " + prioridad);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e1">← Anterior</a><a href="#inicio">Índice</a><a href="#e3">Siguiente →</a></footer></article><article id="e3"><small>Entrenamiento básico · 3 de 20</small><h2>3. Cola de impresión</h2><p class="task">Lee una cantidad de trabajos (entero ≥ 0). Mientras queden trabajos, retira uno y muestra cuántos quedan.</p><aside><b>Pista 1 · Entiende el problema</b><p>Si hay 3 trabajos y retiras uno, ¿qué número debe verse primero?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Prueba también con la cola vacía. Decide si necesitas comprobar la cantidad antes de entrar.</p></details></aside><p class="check"><b>Prueba de control</b> Con 3 muestra 2, 1, 0. Con 0 no retires ninguno.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Se descuenta el trabajo antes de mostrar el resultado. Una cola vacía produce cero vueltas.</p><b>Ejercicio03.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio03 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.print("Trabajos pendientes: ");
+        int pendientes = teclado.nextInt();
+        while (pendientes &gt; 0) {
+            pendientes--;
+            System.out.println("Quedan: " + pendientes);
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e2">← Anterior</a><a href="#inicio">Índice</a><a href="#e4">Siguiente →</a></footer></article><article id="e4"><small>Entrenamiento básico · 4 de 20</small><h2>4. Puertos pares</h2><p class="task">Lee un límite positivo y muestra los pares desde 2 hasta ese límite incluido.</p><aside><b>Pista 1 · Entiende el problema</b><p>Escribe los tres primeros pares positivos. ¿Cuánto separa a dos consecutivos?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Si el límite es 6, también debes mostrarlo. Prueba después con 1.</p></details></aside><p class="check"><b>Prueba de control</b> Con 7 muestra 2, 4, 6. Con 1 no aparece ningún número.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Al empezar en 2 y avanzar de dos en dos, todos los valores generados son pares.</p><b>Ejercicio04.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio04 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.print("Límite positivo: ");
+        int limite = teclado.nextInt();
+        long puerto = 2;
+        while (puerto &lt;= limite) {
+            System.out.println(puerto);
+            puerto += 2;
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e3">← Anterior</a><a href="#inicio">Índice</a><a href="#e5">Siguiente →</a></footer></article><article id="e5"><small>Entrenamiento básico · 5 de 20</small><h2>5. Tabla de multiplicar</h2><p class="task">Lee un entero y genera sus productos por los factores del 1 al 10, indicando el factor en cada línea.</p><aside><b>Pista 1 · Entiende el problema</b><p>En la tabla del 7, ¿qué número se mantiene fijo?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Solo cambia el factor. La última multiplicación debe usar el 10.</p></details></aside><p class="check"><b>Prueba de control</b> Con 7, la última línea representa 7 × 10 = 70.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El factor determina tanto el producto como el momento de terminar.</p><b>Ejercicio05.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio05 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.print("Número: ");
+        int numero = teclado.nextInt();
+        int factor = 1;
+        while (factor &lt;= 10) {
+            long producto = (long) numero * factor;
+            System.out.println(numero + " x " + factor + " = " + producto);
+            factor++;
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e4">← Anterior</a><a href="#inicio">Índice</a><a href="#e6">Siguiente →</a></footer></article><article id="e6"><small>Entrenamiento básico · 6 de 20</small><h2>6. Copias acumuladas</h2><p class="task">Suma los tamaños enteros de tres archivos en MB y muestra el total después de cada lectura.</p><aside><b>Pista 1 · Entiende el problema</b><p>Después de copiar 8 y 12 MB, llevas 2 archivos y 20 MB. ¿Qué representa cada cifra?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Guarda por separado cuántos archivos has leído y cuántos MB llevas. Muestra la suma en cada vuelta.</p></details></aside><p class="check"><b>Prueba de control</b> Con 8, 12 y 5 muestra 8, 20 y 25 MB.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El contador aumenta de uno en uno. El acumulador aumenta según el tamaño de cada archivo.</p><b>Ejercicio06.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio06 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int leidos = 0;
+        long total = 0;
+        while (leidos &lt; 3) {
+            System.out.print("Tamaño en MB: ");
+            int tamano = teclado.nextInt();
+            total += tamano;
+            leidos++;
+            System.out.println("Total: " + total + " MB");
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e5">← Anterior</a><a href="#inicio">Índice</a><a href="#e7">Siguiente →</a></footer></article><article id="e7"><small>Entrenamiento básico · 7 de 20</small><h2>7. Repite la operación</h2><p class="task">Muestra «Diagnóstico realizado» y pregunta si se desea repetir (1 para sí, 0 para terminar). Supón respuestas válidas.</p><aside><b>Pista 1 · Entiende el problema</b><p>Si respondes 0 a la primera pregunta, ¿cuántos diagnósticos habrás hecho ya?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Haz el diagnóstico antes de preguntar. Decide qué respuesta significa continuar.</p></details></aside><p class="check"><b>Prueba de control</b> Con 1, 1 y 0 se realizan tres diagnósticos.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Cada vuelta realiza un diagnóstico y termina con una lectura. El 1 permite otra vuelta.</p><b>Ejercicio07.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio07 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int repetir;
+        do {
+            System.out.println("Diagnóstico realizado");
+            System.out.print("¿Repetir? 1 = sí, 0 = terminar: ");
+            repetir = teclado.nextInt();
+        } while (repetir == 1);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e6">← Anterior</a><a href="#inicio">Índice</a><a href="#e8">Siguiente →</a></footer></article><article id="e8"><small>Contadores, acumuladores y validación · 8 de 20</small><h2>8. Lecturas hasta cero</h2><p class="task">Lee consumos positivos en vatios. El valor 0 termina la captura. Muestra suma y cantidad de lecturas positivas.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿El 0 es un consumo que debas contar o una señal para terminar?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Usa una variable para el total y otra para el número de consumos. Suma solo los positivos.</p></details></aside><p class="check"><b>Prueba de control</b> Con 10, 25 y 0 obtienes 35 W y 2 lecturas. Con 0 obtienes dos ceros.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El cero cierra la captura. Si es el primer dato, ambos resultados conservan su valor inicial.</p><b>Ejercicio08.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio08 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        long suma = 0;
+        int cantidad = 0;
+        int consumo;
+        do {
+            System.out.print("Consumo en W (0 para terminar): ");
+            consumo = teclado.nextInt();
+            if (consumo &gt; 0) {
+                suma += consumo;
+                cantidad++;
+            }
+        } while (consumo != 0);
+        System.out.println("Total: " + suma + " W");
+        System.out.println("Lecturas: " + cantidad);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e7">← Anterior</a><a href="#inicio">Índice</a><a href="#e9">Siguiente →</a></footer></article><article id="e9"><small>Contadores, acumuladores y validación · 9 de 20</small><h2>9. Umbral de temperatura</h2><p class="task">Lee seis temperaturas enteras. Cuenta cuántas superan los 70 grados.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Una temperatura de 70 supera los 70 grados?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Cuenta siempre la lectura. Aumenta el contador de alertas solo cuando corresponda.</p></details></aside><p class="check"><b>Prueba de control</b> Con 68, 70, 71, 72, 70 y 80 el resultado es 3.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>La sexta lectura termina el bucle, aunque ninguna temperatura haya superado el umbral.</p><b>Ejercicio09.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio09 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int lecturas = 0;
+        int alertas = 0;
+        while (lecturas &lt; 6) {
+            System.out.print("Temperatura: ");
+            int temperatura = teclado.nextInt();
+            if (temperatura &gt; 70) {
+                alertas++;
+            }
+            lecturas++;
+        }
+        System.out.println("Alertas: " + alertas);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e8">← Anterior</a><a href="#inicio">Índice</a><a href="#e10">Siguiente →</a></footer></article><article id="e10"><small>Contadores, acumuladores y validación · 10 de 20</small><h2>10. Mayor latencia</h2><p class="task">Lee latencias enteras no negativas hasta recibir −1. Muestra la mayor o un aviso si no hay mediciones.</p><aside><b>Pista 1 · Entiende el problema</b><p>Si recibes 0 y luego −1, sí tienes una medición. ¿Cómo distingues ese caso de recibir solo −1?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Elige un máximo inicial menor que cualquier latencia válida. Sustitúyelo solo cuando llegue un dato mayor.</p></details></aside><p class="check"><b>Prueba de control</b> Con 14, 28, 12 y −1 obtienes 28. Con −1 aparece el aviso.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El valor inicial −1 indica que aún falta una medición. Una latencia de 0 ya permite actualizarlo.</p><b>Ejercicio10.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio10 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int mayor = -1;
+        int latencia;
+        do {
+            System.out.print("Latencia en ms (-1 para cerrar): ");
+            latencia = teclado.nextInt();
+            if (latencia &gt; mayor) {
+                mayor = latencia;
+            }
+        } while (latencia != -1);
+        if (mayor == -1) {
+            System.out.println("Sin mediciones");
+        } else {
+            System.out.println("Mayor: " + mayor + " ms");
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e9">← Anterior</a><a href="#inicio">Índice</a><a href="#e11">Siguiente →</a></footer></article><article id="e11"><small>Contadores, acumuladores y validación · 11 de 20</small><h2>11. Media de notas</h2><p class="task">Lee notas enteras de 0 a 10 hasta recibir −1. Descarta las demás y muestra la media con decimales si hay notas válidas.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Qué diferencia hay entre una nota de 0, un 12 y el −1?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Cuenta solo las notas válidas. Antes de dividir, comprueba que tienes alguna y convierte la suma a double.</p></details></aside><p class="check"><b>Prueba de control</b> Con 6, 12, 9 y −1 obtienes 7,5. Si solo introduces −1, indica que faltan datos.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>La nota 0 cuenta. El 12 se descarta y el −1 termina la lectura. La conversión antes de dividir conserva los decimales.</p><b>Ejercicio11.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio11 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        long suma = 0;
+        int cantidad = 0;
+        int nota;
+        do {
+            System.out.print("Nota (-1 para terminar): ");
+            nota = teclado.nextInt();
+            if (nota &gt;= 0 &amp;&amp; nota &lt;= 10) {
+                suma += nota;
+                cantidad++;
+            }
+        } while (nota != -1);
+        if (cantidad &gt; 0) {
+            double media = (double) suma / cantidad;
+            System.out.println("Media: " + media);
+        } else {
+            System.out.println("Faltan datos");
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e10">← Anterior</a><a href="#inicio">Índice</a><a href="#e12">Siguiente →</a></footer></article><article id="e12"><small>Contadores, acumuladores y validación · 12 de 20</small><h2>12. Batería</h2><p class="task">Parte de un porcentaje entero entre 1 y 100. Cada ciclo consume 7 puntos. Muestra la carga restante sin bajar de cero.</p><aside><b>Pista 1 · Entiende el problema</b><p>Si queda un 1 % y gastas 7 puntos, ¿qué debe mostrar la pantalla?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Corrige el resultado de la resta antes de imprimirlo. El mínimo permitido es cero.</p></details></aside><p class="check"><b>Prueba de control</b> Con 15 muestra 8, 1 y 0.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Math.max elige el mayor entre cero y la carga calculada. Así la última vuelta termina en cero.</p><b>Ejercicio12.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio12 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.print("Carga inicial (1 a 100): ");
+        int carga = teclado.nextInt();
+        while (carga &gt; 0) {
+            carga = Math.max(0, carga - 7);
+            System.out.println("Carga: " + carga + " %");
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e11">← Anterior</a><a href="#inicio">Índice</a><a href="#e13">Siguiente →</a></footer></article><article id="e13"><small>Contadores, acumuladores y validación · 13 de 20</small><h2>13. Confirmación doble</h2><p class="task">Pide dos números de inventario enteros positivos. Si no coinciden o alguno no es positivo, vuelve a pedir ambos.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Basta con que los dos números coincidan? Prueba con la pareja 0 y 0.</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>En cada intento lee los dos números. Repite si son distintos o si alguno queda fuera del rango permitido.</p></details></aside><p class="check"><b>Prueba de control</b> Con las parejas (4, 5), (0, 0) y (8, 8) se confirma 8.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Se vuelve al principio de la pareja ante cualquier error. El bucle acaba con dos identificadores iguales y positivos.</p><b>Ejercicio13.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio13 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int primero;
+        int segundo;
+        do {
+            System.out.print("Número de inventario: ");
+            primero = teclado.nextInt();
+            System.out.print("Repite el número: ");
+            segundo = teclado.nextInt();
+        } while (primero &lt;= 0 || segundo &lt;= 0 || primero != segundo);
+        System.out.println("Confirmado: " + primero);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e12">← Anterior</a><a href="#inicio">Índice</a><a href="#e14">Siguiente →</a></footer></article><article id="e14"><small>Contadores, acumuladores y validación · 14 de 20</small><h2>14. Tres intentos</h2><p class="task">Permite hasta tres intentos para acertar el código ficticio 314. Detente al acertar o al agotar los intentos.</p><aside><b>Pista 1 · Entiende el problema</b><p>Si aciertas en el segundo intento, ¿tiene sentido pedir el tercero?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Para seguir deben quedar intentos y el código debe seguir sin acertarse. Cuenta cada lectura, incluido el acierto.</p></details></aside><p class="check"><b>Prueba de control</b> Con 111 y 314 concede acceso en el segundo intento. Con tres fallos muestra «Intentos agotados».</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>La comprobación final se basa en el código. Así, acertar en el tercer intento también concede acceso.</p><b>Ejercicio14.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio14 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int intentos = 0;
+        int codigo;
+        do {
+            System.out.print("Código: ");
+            codigo = teclado.nextInt();
+            intentos++;
+        } while (intentos &lt; 3 &amp;&amp; codigo != 314);
+        if (codigo == 314) {
+            System.out.println("Acceso concedido en el intento " + intentos);
+        } else {
+            System.out.println("Intentos agotados");
+        }
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e13">← Anterior</a><a href="#inicio">Índice</a><a href="#e15">Siguiente →</a></footer></article><article id="e15"><small>Retos de ampliación · 15 de 20</small><h2>15. Capacidad de un USB</h2><p class="task">Empieza con 100 MB libres. Lee tamaños positivos hasta que se introduzca 0 o se llene el dispositivo. Si un archivo no cabe, recházalo y sigue. Informa del espacio libre.</p><aside><b>Pista 1 · Entiende el problema</b><p>Si quedan 35 MB y llega un archivo de 50, ¿cuántos quedan tras rechazarlo?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Piensa en dos motivos para terminar. Si un archivo ocupa justo lo que queda, debe entrar.</p></details></aside><p class="check"><b>Prueba de control</b> Con 65, 50, 20 y 0 quedan 15 MB.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Solo se resta el tamaño aceptado. El bucle termina al leer cero o cuando se agota el espacio.</p><b>Ejercicio15.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio15 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int libres = 100;
+        int tamano;
+        do {
+            System.out.print("Tamaño en MB (0 para salir): ");
+            tamano = teclado.nextInt();
+            if (tamano &gt; 0 &amp;&amp; tamano &lt;= libres) {
+                libres -= tamano;
+            } else if (tamano != 0) {
+                System.out.println("Archivo rechazado");
+            }
+        } while (tamano != 0 &amp;&amp; libres &gt; 0);
+        System.out.println("Libres: " + libres + " MB");
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e14">← Anterior</a><a href="#inicio">Índice</a><a href="#e16">Siguiente →</a></footer></article><article id="e16"><small>Retos de ampliación · 16 de 20</small><h2>16. Menú de incidencias</h2><p class="task">Repite un menú con 1 para abrir una incidencia, 2 para ver cuántas hay y 0 para salir. Avisa de las opciones desconocidas.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Qué opción cambia el número de incidencias? ¿Cuál solo lo consulta?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Guarda el contador antes de entrar al menú. Distingue la salida de una opción desconocida.</p></details></aside><p class="check"><b>Prueba de control</b> Con 1, 1, 9, 2 y 0 aparece un aviso y el recuento es 2.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El contador se inicializa una sola vez. Consultar el total y escribir una opción desconocida conservan su valor.</p><b>Ejercicio16.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio16 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int abiertas = 0;
+        int opcion;
+        do {
+            System.out.print("1 Abrir | 2 Consultar | 0 Salir: ");
+            opcion = teclado.nextInt();
+            if (opcion == 1) {
+                abiertas++;
+            } else if (opcion == 2) {
+                System.out.println("Abiertas: " + abiertas);
+            } else if (opcion != 0) {
+                System.out.println("Opción desconocida");
+            }
+        } while (opcion != 0);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e15">← Anterior</a><a href="#inicio">Índice</a><a href="#e17">Siguiente →</a></footer></article><article id="e17"><small>Retos de ampliación · 17 de 20</small><h2>17. Racha de fallos</h2><p class="task">Lee resultados enteros (1 correcto, 0 fallo) hasta detectar tres fallos consecutivos. Indica cuántos resultados has leído.</p><aside><b>Pista 1 · Entiende el problema</b><p>Tras leer 0, 0, 1 llevas tres resultados. ¿Cuántos fallos seguidos quedan en la racha?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Mantén dos contadores. El total siempre crece y la racha vuelve a cero con cada acierto.</p></details></aside><p class="check"><b>Prueba de control</b> Con 0, 0, 1, 0, 0 y 0 termina tras seis lecturas.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>El 1 interrumpe la racha, pero conserva el total acumulado. El tercer cero consecutivo cierra el bucle.</p><b>Ejercicio17.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio17 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int total = 0;
+        int racha = 0;
+        while (racha &lt; 3) {
+            System.out.print("Resultado (1 correcto, 0 fallo): ");
+            int resultado = teclado.nextInt();
+            total++;
+            if (resultado == 0) {
+                racha++;
+            } else {
+                racha = 0;
+            }
+        }
+        System.out.println("Resultados leídos: " + total);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e16">← Anterior</a><a href="#inicio">Índice</a><a href="#e18">Siguiente →</a></footer></article><article id="e18"><small>Retos de ampliación · 18 de 20</small><h2>18. Dígitos de un identificador</h2><p class="task">Lee un entero no negativo y cuenta sus dígitos mediante divisiones enteras sucesivas entre 10, sin convertirlo a texto.</p><aside><b>Pista 1 · Entiende el problema</b><p>Prueba a dividir 8020 entre 10 varias veces, eliminando los decimales. ¿Qué cifra desaparece en cada paso?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>El identificador 0 también tiene un dígito. Elige un bucle que permita contar al menos una vez.</p></details></aside><p class="check"><b>Prueba de control</b> 8020 tiene cuatro dígitos y 0 tiene uno.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Al dividir dos enteros, Java descarta la parte decimal. La secuencia 8020, 802, 80, 8, 0 requiere cuatro divisiones.</p><b>Ejercicio18.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio18 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.print("Identificador: ");
+        int numero = teclado.nextInt();
+        int digitos = 0;
+        do {
+            numero /= 10;
+            digitos++;
+        } while (numero &gt; 0);
+        System.out.println("Dígitos: " + digitos);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e17">← Anterior</a><a href="#inicio">Índice</a><a href="#e19">Siguiente →</a></footer></article><article id="e19"><small>Retos de ampliación · 19 de 20</small><h2>19. Objetivo de ahorro</h2><p class="task">Lee un objetivo positivo en euros. Pide aportaciones enteras hasta alcanzarlo. Ignora importes menores o iguales a cero. Informa de cuántas aportaciones válidas se hicieron y cuánto sobró.</p><aside><b>Pista 1 · Entiende el problema</b><p>¿Qué cambia en el ahorro si alguien introduce −5? ¿Y en el contador de aportaciones?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Termina también si superas la meta. Calcula la diferencia entre el total acumulado y el objetivo al final.</p></details></aside><p class="check"><b>Prueba de control</b> Para un objetivo de 50 y aportaciones de 20, −5 y 35, hay 2 válidas y sobran 5 €.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Una aportación positiva modifica las dos variables. El objetivo puede alcanzarse exactamente o superarse.</p><b>Ejercicio19.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio19 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.print("Objetivo positivo en euros: ");
+        int objetivo = teclado.nextInt();
+        long ahorro = 0;
+        int validas = 0;
+        while (ahorro &lt; objetivo) {
+            System.out.print("Aportación: ");
+            int importe = teclado.nextInt();
+            if (importe &gt; 0) {
+                ahorro += importe;
+                validas++;
+            }
+        }
+        System.out.println("Aportaciones válidas: " + validas);
+        System.out.println("Sobrante: " + (ahorro - objetivo) + " euros");
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e18">← Anterior</a><a href="#inicio">Índice</a><a href="#e20">Siguiente →</a></footer></article><article id="e20"><small>Retos de ampliación · 20 de 20</small><h2>20. Puesto de soporte</h2><p class="task">Empieza con cero avisos. Repite un menú para abrir, atender, consultar pendientes o salir. Solo puedes atender si hay avisos pendientes. Al salir, muestra cuántos atendiste.</p><aside><b>Pista 1 · Entiende el problema</b><p>Tras abrir dos avisos y atender uno, ¿cuántos quedan pendientes y cuántos has atendido?</p><details class="hint"><summary>Pista 2 · Cómo empezar a programar</summary><p>Lleva dos contadores. Antes de atender, comprueba si la cola tiene algún aviso. Decide qué cambia cuando está vacía.</p></details></aside><p class="check"><b>Prueba de control</b> Abre dos, atiende tres veces y sal. Debes registrar dos atendidos y avisar una vez de que la cola está vacía.</p><details class="answer"><summary><span>Mostrar solución</span><em>Ocultar solución</em></summary><section><p>Atender mueve un aviso de pendientes a atendidos. Al intentar atender con la cola vacía se muestra un aviso y se conservan ambos contadores.</p><b>Ejercicio20.java</b><pre><code>import java.util.Scanner;
+
+public class Ejercicio20 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        int pendientes = 0;
+        int atendidos = 0;
+        int opcion;
+        do {
+            System.out.println("1 Abrir | 2 Atender | 3 Consultar | 0 Salir");
+            opcion = teclado.nextInt();
+            if (opcion == 1) {
+                pendientes++;
+            } else if (opcion == 2) {
+                if (pendientes &gt; 0) {
+                    pendientes--;
+                    atendidos++;
+                } else {
+                    System.out.println("Cola vacía");
+                }
+            } else if (opcion == 3) {
+                System.out.println("Pendientes: " + pendientes);
+            } else if (opcion != 0) {
+                System.out.println("Opción desconocida");
+            }
+        } while (opcion != 0);
+        System.out.println("Atendidos: " + atendidos);
+
+        teclado.close();
+    }
+}</code></pre><p><b>Vuelve a intentarlo.</b> Cierra la solución, completa tu programa y compruébalo con otros datos.</p></section></details><footer><a href="#e19">← Anterior</a><a href="#inicio">Índice</a></footer></article></main>
+<script>
+function closeAnswers() {
+    document.querySelectorAll('details.answer[open]').forEach(item => item.open = false);
+}
+window.addEventListener('hashchange', closeAnswers);
+window.addEventListener('pageshow', closeAnswers);
+document.querySelectorAll('details.answer').forEach(item => {
+    item.addEventListener('toggle', () => {
+        if (item.open) {
+            document.querySelectorAll('details.answer[open]').forEach(other => {
+                if (other !== item) other.open = false;
+            });
+        }
+    });
+});
+</script></html>
